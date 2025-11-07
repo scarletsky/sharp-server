@@ -1,48 +1,48 @@
 # Sharp Server
 
-基于 Hono.js 和 Sharp 的高性能图片处理 API 服务。支持多种图片操作，包括压缩、格式转换、尺寸调整、旋转等。设计用于跨运行时环境（Node.js、Deno、Bun）。
+A high-performance image processing API service built on Hono.js and Sharp. It supports operations such as compression, format conversion, resizing, rotation, and more, and is designed to run across Node.js, Deno, and Bun runtimes.
 
-## 功能特性
+## Features
 
-- 🚀 **高性能**：基于 Sharp 和 libvips，处理速度极快
-- 🔄 **跨运行时**：支持 Node.js、Deno 和 Bun
-- 🎯 **智能压缩**：自动检测格式并应用最优压缩策略
-- 🛠️ **丰富操作**：支持 resize、rotate、extract、sharpen、blur 等
-- 📦 **轻量级**：基于 Web Standards，最小化依赖
-- 🧪 **完整测试**：使用 Vitest 确保可靠性
+- 🚀 **High performance**: Powered by Sharp and libvips for extremely fast processing
+- 🔄 **Cross-runtime**: Works consistently on Node.js, Deno, and Bun
+- 🎯 **Smart compression**: Automatically detects formats and applies optimal strategies
+- 🛠️ **Rich operations**: Resize, rotate, extract, sharpen, blur, and more
+- 📦 **Lightweight**: Based on Web Standards with minimal dependencies
+- 🧪 **Fully tested**: Reliability ensured with Vitest
 
-## 快速开始
+## Quick Start
 
-### 安装
+### Installation
 
 ```bash
-# 克隆项目
+# Clone the repository
 git clone <repository-url>
 cd sharp-server
 
-# 安装依赖
+# Install dependencies
 pnpm install
 ```
 
-### 运行
+### Run
 
 ```bash
-# 开发模式
+# Development mode
 pnpm dev
 
-# 构建
+# Build
 pnpm build
 
-# 生产运行
+# Production
 pnpm start
 
-# 测试
+# Tests
 pnpm test
 ```
 
-服务将在 `http://localhost:3000` 启动。
+The server starts at `http://localhost:3000`.
 
-访问 `GET /` 可查看服务状态和可用端点：
+Call `GET /` to view the service status and available endpoints:
 
 ```json
 {
@@ -75,17 +75,17 @@ pnpm test
 }
 ```
 
-## API 文档
+## API Reference
 
-所有 API 都使用 `POST` 方法，请求体为 `FormData`，包含 `image` 字段（图片文件）和其他参数。
+All APIs use the `POST` method, and requests are sent as `FormData` with an `image` field (the file) plus any additional parameters.
 
-### 主路由：/sharp
+### Primary Route: /sharp
 
-支持组合多个图片处理操作。
+Supports chaining multiple image operations.
 
-**请求参数**：
-- `image` (File): 图片文件
-- `operations` (JSON string): 操作配置
+**Parameters**:
+- `image` (File): Input image file
+- `operations` (JSON string): Operation configuration
 
 ```javascript
 const formData = new FormData()
@@ -103,21 +103,21 @@ fetch('/sharp', {
 })
 ```
 
-**支持的操作**：
-- `resize`: 尺寸调整
-- `rotate`: 旋转
-- `extract`: 裁剪
-- `extend`: 扩展画布
-- `sharpen`: 锐化
-- `blur`: 模糊
-- `composite`: 合成
-- `format`: 输出格式 (可选，默认保持输入格式)
-- `quality`: 质量 (1-100)
-- 格式特定选项：`jpeg`, `png`, `webp`, `avif`, `tiff`
+**Supported operations**:
+- `resize`: Adjust dimensions
+- `rotate`: Rotate image
+- `extract`: Crop region
+- `extend`: Extend canvas
+- `sharpen`: Sharpen image
+- `blur`: Apply blur
+- `composite`: Layer compositing
+- `format`: Output format (optional, defaults to input format)
+- `quality`: Output quality (1-100)
+- Format-specific options: `jpeg`, `png`, `webp`, `avif`, `tiff`
 
-### 专用路由
+### Dedicated Routes
 
-#### 获取图片信息：/sharp/metadata
+#### Metadata: /sharp/metadata
 
 ```javascript
 const formData = new FormData()
@@ -130,16 +130,16 @@ const response = await fetch('/sharp/metadata', {
 const metadata = await response.json()
 ```
 
-**返回**：图片元数据（格式、尺寸、通道等）
+**Response**: Image metadata (format, dimensions, channels, etc.)
 
-#### 智能压缩：/sharp/compress
+#### Smart Compression: /sharp/compress
 
-最简单的压缩接口，自动检测格式并应用最优策略。
+The simplest compression endpoint. Automatically detects the format and applies the best strategy.
 
 ```javascript
 const formData = new FormData()
 formData.append('image', imageFile)
-formData.append('quality', '80') // 可选，默认 80
+formData.append('quality', '80') // Optional, defaults to 80
 
 const response = await fetch('/sharp/compress', {
   method: 'POST',
@@ -148,7 +148,7 @@ const response = await fetch('/sharp/compress', {
 const compressedImage = await response.blob()
 ```
 
-#### 尺寸调整：/sharp/resize
+#### Resize: /sharp/resize
 
 ```javascript
 const formData = new FormData()
@@ -162,7 +162,7 @@ formData.append('options', JSON.stringify({
 fetch('/sharp/resize', { method: 'POST', body: formData })
 ```
 
-#### 旋转：/sharp/rotate
+#### Rotate: /sharp/rotate
 
 ```javascript
 const formData = new FormData()
@@ -172,7 +172,7 @@ formData.append('angle', '90')
 fetch('/sharp/rotate', { method: 'POST', body: formData })
 ```
 
-#### 裁剪：/sharp/extract
+#### Extract: /sharp/extract
 
 ```javascript
 const formData = new FormData()
@@ -187,7 +187,7 @@ formData.append('options', JSON.stringify({
 fetch('/sharp/extract', { method: 'POST', body: formData })
 ```
 
-#### 锐化：/sharp/sharpen
+#### Sharpen: /sharp/sharpen
 
 ```javascript
 const formData = new FormData()
@@ -199,7 +199,7 @@ formData.append('options', JSON.stringify({
 fetch('/sharp/sharpen', { method: 'POST', body: formData })
 ```
 
-#### 模糊：/sharp/blur
+#### Blur: /sharp/blur
 
 ```javascript
 const formData = new FormData()
@@ -209,7 +209,7 @@ formData.append('sigma', '1.5')
 fetch('/sharp/blur', { method: 'POST', body: formData })
 ```
 
-#### 统计信息：/sharp/stats
+#### Statistics: /sharp/stats
 
 ```javascript
 const formData = new FormData()
@@ -222,125 +222,129 @@ const response = await fetch('/sharp/stats', {
 const stats = await response.json()
 ```
 
-**返回**：像素统计信息（最小值、最大值、均值等）
+**Response**: Pixel statistics such as minimum, maximum, mean, etc.
 
-## 支持的格式
+## Supported Formats
 
-- **输入**：JPEG, PNG, WebP, AVIF, TIFF, GIF, SVG
-- **输出**：JPEG, PNG, WebP, AVIF, TIFF
+- **Input**: JPEG, PNG, WebP, AVIF, TIFF, GIF, SVG
+- **Output**: JPEG, PNG, WebP, AVIF, TIFF
 
-## 压缩策略
+## Compression Strategies
 
 ### JPEG
-- Progressive 编码
-- MozJPEG 优化
-- 可调节质量 (1-100)
+- Progressive encoding
+- MozJPEG optimizations
+- Adjustable quality (1-100)
 
 ### PNG
-- 自适应压缩级别
-- 智能调色板使用
-- 透明度保持
+- Adaptive compression levels
+- Smart palette usage
+- Preserves transparency
 
 ### WebP
-- 高 effort 优化
-- 支持有损/无损
+- High-effort optimization
+- Supports lossy and lossless modes
 
 ### AVIF
-- 现代压缩算法
-- 极高压缩比
+- Modern compression algorithms
+- Extremely high compression ratio
 
-## 错误处理
+## Error Handling
 
-所有 API 都返回适当的 HTTP 状态码和错误信息：
+All APIs return appropriate HTTP status codes and error messages:
 
-- `400`: 请求参数错误
-- `500`: 服务器内部错误
+- `400`: Invalid request parameters
+- `500`: Internal server error
 
-错误响应格式：
+Error response format:
+
 ```json
 {
-  "error": "错误描述"
+  "error": "Error description"
 }
 ```
 
-## 技术栈
+## Tech Stack
 
-- **框架**: [Hono.js](https://hono.dev/) - 轻量级 Web 框架
-- **图片处理**: [Sharp](https://sharp.pixelplumbing.com/) - 高性能图片处理库
-- **测试**: [Vitest](https://vitest.dev/) - 现代化测试框架
-- **包管理**: [pnpm](https://pnpm.io/) - 高效包管理器
-- **类型检查**: [TypeScript](https://www.typescriptlang.org/)
+- **Framework**: [Hono.js](https://hono.dev/) – Lightweight web framework
+- **Image processing**: [Sharp](https://sharp.pixelplumbing.com/) – High-performance image library
+- **Testing**: [Vitest](https://vitest.dev/) – Modern testing framework
+- **Package manager**: [pnpm](https://pnpm.io/) – Efficient package manager
+- **Type checking**: [TypeScript](https://www.typescriptlang.org/)
 
-## 运行时支持
+## Runtime Support
 
-- ✅ Node.js (推荐)
+- ✅ Node.js (recommended)
 - ✅ Deno
 - ✅ Bun
 
-## 开发
+## Development
 
 ```bash
-# 安装依赖
+# Install dependencies
 pnpm install
 
-# 开发服务器
+# Development server
 pnpm dev
 
-# 运行测试
+# Run tests
 pnpm test
 
-# 监听模式测试
+# Watch mode tests
 pnpm test:watch
 
-# 覆盖率报告
+# Coverage report
 pnpm test:coverage
 
-# 构建生产版本
+# Production build
 pnpm build
 ```
 
-## 部署
+## Deployment
 
 ### Node.js
+
 ```bash
 pnpm build
 pnpm start
 ```
 
 ### Deno
+
 ```bash
 deno run --allow-net --allow-read src/server.ts
 ```
 
 ### Bun
+
 ```bash
 bun run src/server.ts
 ```
 
-## 性能优化
+## Performance Optimizations
 
-- 使用流式处理避免内存溢出
-- 支持并发请求处理
-- 智能缓存和内存管理
+- Stream-based processing to avoid memory spikes
+- Concurrent request handling
+- Smart caching and memory management
 
-## 安全考虑
+## Security Considerations
 
-- 输入验证和文件大小限制
-- 防止路径遍历攻击
-- 无信任输入的安全处理
+- Input validation and file size limits
+- Protection against path traversal attacks
+- Safe handling of untrusted input
 
-## 许可证
+## License
 
 MIT License
 
-## 贡献
+## Contributing
 
-欢迎提交 Issue 和 Pull Request！
+Contributions via Issues and Pull Requests are welcome!
 
-1. Fork 项目
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 创建 Pull Request
+1. Fork the project
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-请确保所有测试通过，并且代码符合项目的风格指南。
+Please ensure all tests pass and the code follows the project's style guide.
